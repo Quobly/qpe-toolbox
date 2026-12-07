@@ -32,8 +32,8 @@ pixi add qpe-toolbox
 pixi add cotengrust kahypar  # add recommended optional dependencies
 ```
 
-## Run the examples / Install from sources
-Installing from sources gives access to our [tutorials](../tutorials/index.md) which contains detailed explanations on the Quantum Phase Estimation algorithm. To run our examples, follow the command below to start jupyter, then right-click on a given `.py` example and select "Open with > Notebook" or "Jupytext Notebook" to convert it to a notebook (see [Jupytext documentation](https://jupytext.readthedocs.io/en/latest/) for more details)
+## Run the examples / Install from source
+Installing from source gives access to our [tutorials](../tutorials/index.md), which contain detailed explanations on the Quantum Phase Estimation algorithm. To run our examples, follow the command below to start jupyter, then right-click on a given `.py` example and select "Open with > Notebook" or "Jupytext Notebook" to convert it to a notebook (see [Jupytext documentation](https://jupytext.readthedocs.io/en/latest/) for more details)
 
 ### with `uv`
 This is the recommended installation method. We provide a `uv.lock` file and use it to run our examples as part of our test suite, therefore this setup is expected to work on any supported platform.

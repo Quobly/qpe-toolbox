@@ -1,5 +1,6 @@
 ![qpe-toolbox logo](https://github.com/Quobly/qpe-toolbox/raw/main/docs/source/_static/qpe-toolbox_logo.png)
 
+<!-- intro-start -->
 [![Doc](https://img.shields.io/badge/Doc-dev-green.svg)](https://qpe-toolbox.quobly.io)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Tests](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml/badge.svg)](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml)
@@ -19,16 +20,17 @@ Built on the tensor-network library [`quimb`](https://github.com/jcmgray/quimb),
   - **Classical preprocessing**: quantum chemistry with [PySCF](https://pyscf.org) and fermionic encodings via [OpenFermion](https://quantumai.google/openfermion)
   - **Quantum simulation**: QPE circuit construction and circuit-level simulator with tensor networks
   - **Postprocessing**: energy retrieval from phase measurement outcomes
+<!-- intro-end -->
 
 # Installation
 We provide a more detailed installation guide in our [documentation](https://qpe-toolbox.quobly.io/customapi/installation/index.html).
 
 ## Requirements
-Our package is built above [`numpy`](https://github.com/numpy/numpy)/[`scipy`](https://github.com/scipy/scipy)/[`matplotlib`](https://github.com/matplotlib/matplotlib),  [`openfermion`](https://github.com/quantumlib/OpenFermion), [`pyscf`](https://github.com/pyscf/pyscf) and [`quimb`](https://github.com/jcmgray/quimb) as core dependencies. We use [`jax`](https://github.com/jax-ml/jax) for variational circuit optimization. [`jupyterlab`](https://github.com/jupyterlab/jupyterlab) and [`jupytext`](https://github.com/mwouts/jupytext) are needed to run the examples as notebooks. The complete list of dependencies is in [pyproject.toml](https://github.com/Quobly/qpe-toolbox/raw/main/pyproject.toml).
+Our package is built on top of [`numpy`](https://github.com/numpy/numpy)/[`scipy`](https://github.com/scipy/scipy)/[`matplotlib`](https://github.com/matplotlib/matplotlib), [`openfermion`](https://github.com/quantumlib/OpenFermion), [`pyscf`](https://github.com/pyscf/pyscf) and [`quimb`](https://github.com/jcmgray/quimb) as core dependencies. We use [`jax`](https://github.com/jax-ml/jax) for variational circuit optimization. [`jupyterlab`](https://github.com/jupyterlab/jupyterlab) and [`jupytext`](https://github.com/mwouts/jupytext) are needed to run the examples as notebooks. The complete list of dependencies is in [pyproject.toml](https://github.com/Quobly/qpe-toolbox/raw/main/pyproject.toml).
 
 `qpe-toolbox` is a pure Python library, however due to [PySCF restrictions](https://pyscf.org/user/install.html), Windows is only supported through the Windows Subsystem for Linux (WSL).
 
-## Installation from pypi
+## Installation from PyPI
 `qpe-toolbox` is available on [PyPI](https://pypi.org/project/qpe-toolbox):
 ```bash
 pip install qpe-toolbox
@@ -44,8 +46,8 @@ or with `pixi`:
 pixi add qpe-toolbox
 ```
 
-## Installation from sources
-Installing from sources gives access to our [tutorials](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html) which contains detailed explanations on the Quantum Phase Estimation algorithm.
+## Installation from source
+Installing from source gives access to our [tutorials](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html), which contain detailed explanations on the Quantum Phase Estimation algorithm.
 
 ### with pip
 ```bash
@@ -80,7 +82,7 @@ pixi shell --environment dev
 
 # Contents
 
-The package is divided in four modules:
+The package is divided into four modules:
 - `circuit`: creation and manipulation of `quimb` circuits.
 - `hamiltonian`: class for defining Hamiltonians and interface with `pyscf` for chemistry.
 - `estimation`: perform different flavors of Quantum Phase Estimation.
@@ -88,7 +90,7 @@ The package is divided in four modules:
 
 
 # Examples
-We provide a list of notebooks that introduce the basics of the package and contain detailed explanations on the Quantum Phase Estimation algorithm. Refer to [our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html#details) for an up to date list. They are available in the [`examples`](https://github.com/Quobly/qpe-toolbox/blob/main/examples) directory as plain `.py` files using the `py:percent` format. We use [Jupytext](https://jupytext.readthedocs.io/en/latest/) to convert them and pair them with a twin `.ipynb` notebook.
+We provide a list of notebooks that introduce the basics of the package and contain detailed explanations on the Quantum Phase Estimation algorithm. Refer to [our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html#details) for an up-to-date list. They are available in the [`examples`](https://github.com/Quobly/qpe-toolbox/blob/main/examples) directory as plain `.py` files using the `py:percent` format. We use [Jupytext](https://jupytext.readthedocs.io/en/latest/) to convert them and pair them with a twin `.ipynb` notebook.
 To convert a given example and execute it as a notebook, open `jupyterlab`, right-click on the `.py` file and select "Open with > Notebook" or "Jupytext Notebook": this allows you to save the notebook's outputs in your local repository. We also include [the executed notebooks in our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html).
 
 # Basic workflow
@@ -115,7 +117,7 @@ To perform Quantum Phase Estimation with the toolbox, take the following steps:
    - `make_circ` to create a Tensor Network representation of the circuit.
    - `make_circMPS` to store the state as an MPS and iteratively apply the gates.
 
-   See the tutorials on [`building_circuits`](https://qpe-toolbox.quobly.io/customapi/tutorials/building_circuits.html) and [`performance_mps`](https://qpe-toolbox.quobly.io/customapi/tutorials/performance_mps.html) for an introduction on circuit simulation with `quimb`.
+   See the tutorials on [`building_circuits`](https://qpe-toolbox.quobly.io/customapi/tutorials/building_circuits.html) and [`performance_mps`](https://qpe-toolbox.quobly.io/customapi/tutorials/performance_mps.html) for an introduction to circuit simulation with `quimb`.
 
 5. Run QPE: in the `estimation` module, choose between
 
