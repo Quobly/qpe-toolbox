@@ -1,32 +1,16 @@
-name: Deploy documentation daily
+name: Deploy documentation
 
 on:
-  schedule:
-    - cron: '0 1 * * *'   # 01:00 UTC
+  push:
+    branches: [main]
   workflow_dispatch:
 
-jobs:
-  check-if-main-changed:
-    runs-on: ubuntu-slim
-    outputs:
-      has_changes: ${{ steps.check.outputs.has_changes }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - id: check
-        run: |
-          if git rev-list -n 1 --since="24 hours ago" origin/main | grep -q .; then
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-            echo "main changed: deploy documentation again"
-          else
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-            echo "no change in main: keep current documentation"
-          fi
+concurrency:
+  group: deploy-doc
+  cancel-in-progress: true
 
+jobs:
   build:
-    needs: check-if-main-changed
-    if: needs.check-if-main-changed.outputs.has_changes == 'true'
     runs-on: ubuntu-latest
 
     steps:
