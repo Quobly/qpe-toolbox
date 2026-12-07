@@ -26,7 +26,7 @@ Built on the tensor-network library [`quimb`](https://github.com/jcmgray/quimb),
 We provide a more detailed installation guide in our [documentation](https://qpe-toolbox.quobly.io/customapi/installation/index.html).
 
 ## Requirements
-Our package is built on top of [`numpy`](https://github.com/numpy/numpy)/[`scipy`](https://github.com/scipy/scipy)/[`matplotlib`](https://github.com/matplotlib/matplotlib), [`openfermion`](https://github.com/quantumlib/OpenFermion), [`pyscf`](https://github.com/pyscf/pyscf) and [`quimb`](https://github.com/jcmgray/quimb) as core dependencies. We use [`jax`](https://github.com/jax-ml/jax) for variational circuit optimization. [`jupyterlab`](https://github.com/jupyterlab/jupyterlab) and [`jupytext`](https://github.com/mwouts/jupytext) are needed to run the examples as notebooks. The complete list of dependencies is in [pyproject.toml](https://github.com/Quobly/qpe-toolbox/raw/main/pyproject.toml).
+Our package is built on top of [`numpy`](https://github.com/numpy/numpy)/[`scipy`](https://github.com/scipy/scipy)/[`matplotlib`](https://github.com/matplotlib/matplotlib), [`openfermion`](https://github.com/quantumlib/OpenFermion), [`pyscf`](https://github.com/pyscf/pyscf), [`qiskit`](https://github.com/Qiskit/qiskit)/[`qiskit-aer`](https://github.com/Qiskit/qiskit-aer), [`quimb`](https://github.com/jcmgray/quimb) and [`jax`](https://github.com/jax-ml/jax) as core dependencies, the latter for variational circuit optimization. [`jupyterlab`](https://github.com/jupyterlab/jupyterlab) and [`jupytext`](https://github.com/mwouts/jupytext) are needed to run the examples as notebooks. The complete list of dependencies is in [pyproject.toml](https://github.com/Quobly/qpe-toolbox/raw/main/pyproject.toml).
 
 `qpe-toolbox` is a pure Python library, however due to [PySCF restrictions](https://pyscf.org/user/install.html), Windows is only supported through the Windows Subsystem for Linux (WSL).
 
@@ -49,6 +49,19 @@ pixi add qpe-toolbox
 ## Installation from source
 Installing from source gives access to our [tutorials](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html), which contain detailed explanations on the Quantum Phase Estimation algorithm.
 
+### with uv
+```bash
+git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
+uv sync --locked
+source .venv/bin/activate
+```
+
+### with pixi
+```bash
+git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
+pixi shell --environment dev
+```
+
 ### with pip
 ```bash
 # clone the project
@@ -65,19 +78,6 @@ pip install --upgrade pip
 
 # install the package and its dependencies
 pip install -e ".[recommended]" --group dev
-```
-
-### with uv
-```bash
-git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
-uv sync --locked
-source .venv/bin/activate
-```
-
-### with pixi
-```bash
-git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
-pixi shell --environment dev
 ```
 
 # Contents
