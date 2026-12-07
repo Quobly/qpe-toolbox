@@ -5,7 +5,7 @@ On Windows, QPE Toolbox is supported only through the Windows Subsystem for Linu
 ```
 
 ## Requirements
-QPE Toolbox is a pure python library and will run on any system as long as its dependencies support it. In practice, this means any 64-bit macOS or Linux distribution should work. Due to [PySCF restrictions](https://pyscf.org/user/install.html), Windows is only supported through the Windows Subsystem for Linux (WSL).
+QPE Toolbox is a pure python library and will run on any system as long as its dependencies support it. In practice, this means macOS or Linux. Due to [PySCF restrictions](https://pyscf.org/user/install.html), Windows is only supported through the Windows Subsystem for Linux (WSL).
 
 ## Install the python package
 `qpe-toolbox` is available on both [PyPI](https://pypi.org/project/qpe-toolbox) and [conda-forge](https://anaconda.org/conda-forge/qpe-toolbox). Use the commands below to add `qpe-toolbox` to an existing python environment using your favorite packaging tool. They also install optional, recommended dependencies.
