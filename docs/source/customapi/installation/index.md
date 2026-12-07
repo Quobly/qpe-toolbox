@@ -46,7 +46,7 @@ uv run --locked jupyter lab --notebook-dir=examples/
 ```
 
 ### with `pixi`
-Installing with `pixi` allows to use the MKL as a backend for BLAS/LAPACK, which may provide a speed-up compared to NumPy openblas default.
+Installing with `pixi` lets you switch NumPy and SciPy from the default OpenBLAS to a possibly faster backend: `pixi add "libblas=*=*mkl"` on Linux, `pixi add "libblas=*=*accelerate"` on macOS.
 ```bash
 # clone the project
 git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
