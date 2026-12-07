@@ -13,7 +13,7 @@ authors = [
   { name = "Thibaud Louvet", email = "thibaud.louvet@quobly.io" },
   { name = "Calvin Ku", email = "calvin.ku@foxconn.com" },
   { name = "Yu-Cheng Chen", email = "kesson.yc.chen@foxconn.com" },
-  { name = "Carlos Ramos Marimon", email = "carlos.marimon@quobly.io" },
+  { name = "Carlos Ramos Marimón", email = "carlos.marimon@quobly.io" },
   { name = "Olivier Gauthé", email = "olivier.gauthe@quobly.io" },
   { name = "Jheng-Wei Li", email = "jheng-wei.li@quobly.io" },
   { name = "Tristan Meunier", email = "tristan.meunier@quobly.io" },
