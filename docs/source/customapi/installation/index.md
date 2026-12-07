@@ -22,14 +22,14 @@ pip install "qpe-toolbox[recommended]"
 
 ### with `conda`
 ```bash
-conda install -c conda-forge qpe-toolbox
-pip install cotengrust kahypar  # add recommended optional dependencies (only on pipy)
+conda install -c conda-forge qpe-toolbox optuna
+pip install cotengrust kahypar  # add recommended optional dependencies (only on PyPI)
 ```
 
 ### with `pixi`
 ```bash
-pixi add qpe-toolbox
-pixi add cotengrust kahypar  # add recommended optional dependencies
+pixi add qpe-toolbox optuna
+pixi add --pypi cotengrust kahypar  # add recommended optional dependencies (only on PyPI)
 ```
 
 ## Run the examples / Install from source
