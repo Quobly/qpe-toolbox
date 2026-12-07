@@ -140,6 +140,7 @@ Authors:
 - Yu-Cheng Chen (kesson.yc.chen@foxconn.com)
 - Carlos Ramos Marimón (carlos.marimon@quobly.io)
 - Olivier Gauthé (olivier.gauthe@quobly.io)
+- Jheng-Wei Li (jheng-wei.li@quobly.io)
 - Tristan Meunier (tristan.meunier@quobly.io)
 - Min-Hsiu Hsieh (min-hsiu.hsieh@foxconn.com)
 - Benoit Vermersch (benoit.vermersch@quobly.io)
