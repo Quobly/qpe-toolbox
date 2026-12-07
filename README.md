@@ -47,7 +47,7 @@ pixi add qpe-toolbox
 ```
 
 ## Installation from source
-Installing from source gives access to our [tutorials](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html), which contain detailed explanations on the Quantum Phase Estimation algorithm.
+Installing from source gives access to our [tutorials](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html), which contain detailed explanations of the Quantum Phase Estimation algorithm.
 
 ### with uv
 ```bash
@@ -90,7 +90,7 @@ The package is divided into four modules:
 
 
 # Examples
-We provide a list of notebooks that introduce the basics of the package and contain detailed explanations on the Quantum Phase Estimation algorithm. Refer to [our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html#details) for an up-to-date list. They are available in the [`examples`](https://github.com/Quobly/qpe-toolbox/blob/main/examples) directory as plain `.py` files using the `py:percent` format. We use [Jupytext](https://jupytext.readthedocs.io/en/latest/) to convert them and pair them with a twin `.ipynb` notebook.
+We provide a list of notebooks that introduce the basics of the package and contain detailed explanations of the Quantum Phase Estimation algorithm. Refer to [our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html#details) for an up-to-date list. They are available in the [`examples`](https://github.com/Quobly/qpe-toolbox/blob/main/examples) directory as plain `.py` files using the `py:percent` format. We use [Jupytext](https://jupytext.readthedocs.io/en/latest/) to convert them and pair them with a twin `.ipynb` notebook.
 To convert a given example and execute it as a notebook, open `jupyterlab`, right-click on the `.py` file and select "Open with > Notebook" or "Jupytext Notebook": this allows you to save the notebook's outputs in your local repository. We also include [the executed notebooks in our documentation](https://qpe-toolbox.quobly.io/customapi/tutorials/index.html).
 
 # Basic workflow
@@ -119,7 +119,7 @@ To perform Quantum Phase Estimation with the toolbox, take the following steps:
 
    See the tutorials on [`building_circuits`](https://qpe-toolbox.quobly.io/customapi/tutorials/building_circuits.html) and [`performance_mps`](https://qpe-toolbox.quobly.io/customapi/tutorials/performance_mps.html) for an introduction to circuit simulation with `quimb`.
 
-5. Run QPE: in the `estimation` module, choose between
+5. Run QPE: in the `estimation` module, choose between:
 
    - Textbook QPE: see the corresponding tutorial [`textbook_qpe`](https://qpe-toolbox.quobly.io/customapi/tutorials/textbook_qpe.html).
    - Robust Phase Estimation, a version of QPE with a single ancilla and circuit repetitions - see the [`robust_phase_estimation`](https://qpe-toolbox.quobly.io/customapi/tutorials/robust_phase_estimation.html) tutorial.
@@ -130,7 +130,7 @@ Contributions are welcome and highly appreciated. To get started, check out the 
 
 # License
 
-Apache 2.0
+[Apache 2.0](https://github.com/Quobly/qpe-toolbox/blob/main/LICENSE.txt)
 
 # Credits
 
