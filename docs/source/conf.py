@@ -216,8 +216,8 @@ html_theme_options = {
         "color-brand-primary": "hsl(210, 50%, 60%)",
         "color-brand-content": "hsl(210, 50%, 60%)",
     },
-    "light_logo": "qpe-toolbox_logo.png",
-    "dark_logo": "qpe-toolbox_logo.png",
+    "light_logo": "qpe-toolbox_logo.svg",
+    "dark_logo": "qpe-toolbox_logo_dark.svg",
 }
 
 pygments_style = "default"  # enable syntax highlighting
