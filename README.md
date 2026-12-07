@@ -10,7 +10,7 @@
 Python package for compiling and simulating Quantum Phase Estimation (QPE)
 circuits, combining quantum chemistry with tensor-network methods.
 The code is hosted on [GitHub](https://github.com/Quobly/qpe-toolbox),
-and docs are available on [GitHub Pages](https://qpe-toolbox.quobly.io).
+and the documentation is at [qpe-toolbox.quobly.io](https://qpe-toolbox.quobly.io).
 
 See our [overview presentation](https://qpe-toolbox.quobly.io/_static/2512_toolbox_deepdive.pdf)
 for the motivation and philosophy behind the toolbox.
