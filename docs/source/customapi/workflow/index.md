@@ -2,7 +2,7 @@
 
 To perform Quantum Phase Estimation with the toolbox, take the following steps:
 
-1. The `Hamiltonian` class describes the qubit Hamiltonian. Chose a system:
+1. The `Hamiltonian` class describes the qubit Hamiltonian. Choose a system:
 
    1.1. Spin model with e.g. `heisenberg_hamiltonian` or a custom `Hamiltonian` instance.
 
@@ -21,18 +21,18 @@ To perform Quantum Phase Estimation with the toolbox, take the following steps:
 
    3.2. Block encoding functions from the `lcu_walk_operator` module - see the tutorial on {doc}`Linear Combination of Unitaries <../tutorials/qpe_with_lcu>`.
 
-4. Initialize circuit. From `circuit.initialization`, chose between:
+4. Initialize circuit. From `circuit.initialization`, choose between:
 
    4.1. `make_circ` to create a Tensor Network representation of the circuit.
 
    4.2. `make_circMPS` to store the state as an MPS and iteratively apply the gates.
 
    See the tutorials on {doc}`Building circuits <../tutorials/building_circuits>` and {doc}`MPS performance <../tutorials/performance_mps>`
-    for an introduction on circuit simulation with `quimb`.
+    for an introduction to circuit simulation with `quimb`.
 
-5. Run QPE: in `estimation` module, chose between
+5. Run QPE: in the `estimation` module, choose between:
 
-   5.1. Textbook QPE: `phase_estimation` - see {doc}`this tutorial <../tutorials/textbook_qpe>`.
+   5.1. Textbook QPE: `qpe_energy` - see {doc}`this tutorial <../tutorials/textbook_qpe>`.
 
    5.2. Robust Phase Estimation, a version of QPE with a single ancilla and circuit repetitions: `robust_phase_estimation` - see
     the {doc}`corresponding tutorial <../tutorials/robust_phase_estimation>`.

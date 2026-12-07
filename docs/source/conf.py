@@ -60,7 +60,7 @@ def _bound_names(node):
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "QPE Toolbox"
-project_copyright = "2025-%Y, Quobly and Foxconn"
+project_copyright = "2025, Quobly and Foxconn"
 author = "Quobly and Foxconn"
 
 release = next(

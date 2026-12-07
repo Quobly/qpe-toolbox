@@ -1,24 +1,9 @@
 # Welcome to QPE Toolbox's documentation!
 
-[![Doc](https://img.shields.io/badge/Doc-dev-green.svg)](https://qpe-toolbox.quobly.io)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Tests](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml/badge.svg)](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml)
-[![PyPI](https://img.shields.io/pypi/v/qpe-toolbox?color=teal)](https://pypi.org/project/qpe-toolbox)
-[![conda-forge](https://img.shields.io/conda/vn/conda-forge/qpe-toolbox)](https://anaconda.org/conda-forge/qpe-toolbox)
-
-[`qpe-toolbox`](https://github.com/Quobly/qpe-toolbox) is an open-source
-Python package for compiling and simulating Quantum Phase Estimation (QPE)
-circuits, combining quantum chemistry with tensor-network methods.
-The code is hosted on [GitHub](https://github.com/Quobly/qpe-toolbox),
-and docs are available on [GitHub Pages](https://qpe-toolbox.quobly.io).
-
-See our [overview presentation](https://qpe-toolbox.quobly.io/_static/2512_toolbox_deepdive.pdf)
-for the motivation and philosophy behind the toolbox.
-
-Built on the tensor-network library [`quimb`](https://github.com/jcmgray/quimb), it provides:
-  - **Classical preprocessing**: quantum chemistry with [PySCF](https://pyscf.org) and fermionic encodings via [OpenFermion](https://quantumai.google/openfermion)
-  - **Quantum simulation**: QPE circuit construction and circuit-level simulator with tensor networks
-  - **Postprocessing**: energy retrieval from phase measurement outcomes
+```{include} ../../README.md
+:start-after: <!-- intro-start -->
+:end-before: <!-- intro-end -->
+```
 
 ```{figure} _static/qpe-toolbox_pipeline.png
 :name: fig:toolbox_global_view
