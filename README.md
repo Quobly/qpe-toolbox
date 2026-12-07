@@ -132,7 +132,7 @@ Apache 2.0
 
 # Credits
 
-2026 Foxconn, Quobly
+2025, Quobly and Foxconn
 
 Authors:
 - Thibaud Louvet (thibaud.louvet@quobly.io)
