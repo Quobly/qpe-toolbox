@@ -32,6 +32,13 @@ pixi add qpe-toolbox optuna
 pixi add --pypi cotengrust kahypar  # add recommended optional dependencies (only on PyPI)
 ```
 
+### Faster linear algebra (conda / pixi)
+With `conda` or `pixi`, NumPy and SciPy come from conda-forge and can switch from the default OpenBLAS to a possibly faster backend: Intel MKL on x86_64 Linux, Apple Accelerate on Apple Silicon macOS.
+```bash
+pixi add --platform linux-64 "libblas=*=*mkl"           # or: conda install -c conda-forge "libblas=*=*mkl"
+pixi add --platform osx-arm64 "libblas=*=*accelerate"  # or: conda install -c conda-forge "libblas=*=*accelerate"
+```
+
 ## Run the examples / Install from source
 Installing from source gives access to our [tutorials](../tutorials/index.md), which contain detailed explanations of the Quantum Phase Estimation algorithm. To run our examples, follow the command below to start jupyter, then right-click on a given `.py` example and select "Open with > Notebook" or "Jupytext Notebook" to convert it to a notebook (see [Jupytext documentation](https://jupytext.readthedocs.io/en/latest/) for more details)
 
@@ -46,7 +53,6 @@ uv run --locked jupyter lab --notebook-dir=examples/
 ```
 
 ### with `pixi`
-Installing with `pixi` lets you switch NumPy and SciPy from the default OpenBLAS to a possibly faster backend: `pixi add "libblas=*=*mkl"` on Linux, `pixi add "libblas=*=*accelerate"` on macOS.
 ```bash
 # clone the project
 git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
