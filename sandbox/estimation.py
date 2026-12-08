@@ -1,3 +1,4 @@
+import time
 import numpy as np
 import scipy as sp
 from circuits import (
@@ -236,6 +237,7 @@ def run_rmpe_lcu(lcu: LCU, config: RPEConfig, mps_init, *, k_state=2, rng=None):
     Run robust phase estimation using the LCU walk operator.
     Returns array of phase estimates after each iteration.
     """
+
     k_round = 8 * k_state
 
     mps_prep = lcu.prepare_mps
@@ -246,6 +248,7 @@ def run_rmpe_lcu(lcu: LCU, config: RPEConfig, mps_init, *, k_state=2, rng=None):
 
     theta = np.zeros((config.n_repetitions, k_state))
     for m in range(config.n_repetitions):
+        t_total = time.perf_counter()
         phi = np.zeros(k_round + 1)
         for k in range(k_round + 1):
             phi[k] = _get_hadamard_output(
@@ -275,4 +278,21 @@ def run_rmpe_lcu(lcu: LCU, config: RPEConfig, mps_init, *, k_state=2, rng=None):
             theta[0, :] = phi
         else:
             theta[m] = _rmpe_update_thetas(phi_ms=phi, theta_refs=theta[m - 1], m=m)
+
+        theta_m = theta[m]
+        energies = lcu.norm1 * np.cos(theta_m)
+        order = np.argsort(energies)          # ascding order
+        phi = phi[order]
+        theta[m] = theta_m[order]
+        energies = energies[order]
+
+        t_total = time.perf_counter() - t_total
+        with np.printoptions(formatter={"float_kind": lambda x: f"{x:14.8f}"}):
+            print(
+            f"Repetition = {m:2d}, "
+            f"phi = {phi}, "
+            f"theta = {theta[m]}, "
+            f"energy = {energies}, "
+            f"time = {t_total:8.3f} s"
+        )
     return theta

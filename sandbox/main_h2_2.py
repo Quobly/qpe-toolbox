@@ -89,7 +89,22 @@ def expectation(mps, mpo):
 
 def build_problem(geometry, basis):
     driver = PySCFDriver(geometry, basis, charge=0, multiplicity=1, verbose=1)
-    #driver.apply_symmetry_shift(method="L-BFGS-B", tol=1e-10)
+
+    # Naturl orbitals & Bliss
+    noons_ccsd = driver.transform_to_natural_orbitals(method='ccsd')
+    print("CCSD natural orbital occupation numbers:", np.ravel(noons_ccsd))
+    driver.apply_symmetry_shift(method="L-BFGS-B", tol=1e-10)
+
+    # Orbital ordering
+    perm, cost = driver.optimize_orbital_ordering_ga(
+        population_size=50, n_generations=100,
+        cxpb=0.7, mutpb=0.2, tournsize=3,
+        weight='quadratic', seed=42, verbose_ga=False,
+    )
+    print("Optimal permutation:", perm)
+    print("Optimal cost       :", cost)
+
+    # Build qubit Hamiltonian
     molecule = driver.get_molecular_data()
     op = get_interaction_operator(
         molecule, n_active_electrons=None, n_active_orbitals=None
@@ -158,10 +173,8 @@ def main():
     psi_0 = prepare_initial_state(psi_gs, psi_es, n_qubits, noise)
     print("Overlap <GS|psi_0> =", (psi_gs.H & psi_0).contract())
 
-    rpe_config = RPEConfig(n_repetitions=5, n_shots=0, verbosity=1)
+    rpe_config = RPEConfig(n_repetitions=4, n_shots=0, verbosity=1)
     theta_rpe = run_rmpe_lcu(lcu, rpe_config, psi_0, k_state=k_state)
-    energy_rpe = np.sort(lcu.norm1 * np.cos(theta_rpe), axis=1)
-    print(energy_rpe)
 
 if __name__ == "__main__":
     main()
