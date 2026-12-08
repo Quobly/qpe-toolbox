@@ -10,7 +10,7 @@
 
 from .circuits_opt import tn_fit
 from .controls import add_gate_controls, shift_control_gates
-from .custom_gates import register_su4swap_gate, su4swap_gate_param_gen
+from .custom_gates import su4swap_gate_param_gen
 from .gate_count import count_gates, count_gates_by_qb
 from .initialization import make_circ, make_circMPS
 from .mpo_circuit_transpilation import init_cost_tn, transpile_mpo_to_circuit
