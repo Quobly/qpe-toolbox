@@ -14,6 +14,7 @@ and this project adheres to [Effort-based versioning](https://jacobtomlinson.dev
 - `qpe_gate_list` to build the QPE gate list without simulation, for resource analysis and serialization (`savefile`).
 - `measure_rpe_phases` and `refine_rpe_phases`, splitting `robust_phase_estimation` into a measurement stage and a simulation-free classical refinement stage.
 - `add_gate_controls` (`circuit`), lazily yielding controlled copies of gates.
+- `SU4SWAP` two-qubit gate, quimb's `SU4` with swapped output legs so it tends to the identity at zero parameters; registered with `quimb` on import of `qpe_toolbox.circuit`, with its array generator `su4swap_gate_param_gen`.
 - `Hamiltonian.to_sparse_matrix`.
 - MPO-to-circuit transpilation: `transpile_mpo_to_circuit` fits a brickwall circuit ansatz to a reference MPO in one call; it and `init_cost_tn` are exported from `qpe_toolbox.circuit`, and the lower-level steps live in `qpe_toolbox.circuit.mpo_circuit_transpilation`.
 - `tn_fit` (`circuit`) to fit a tensor network to a target one.
@@ -25,6 +26,7 @@ and this project adheres to [Effort-based versioning](https://jacobtomlinson.dev
 
 - **Breaking:** `controlled_mpo(mpo, k_ctrl, *, ctrl=1)` no longer takes `phys_reg` and `aux_reg`; the control qubit may now sit anywhere in the MPO.
 - **Breaking:** `qpe_sample` and `qpe_first_stage` take `n_trotter_steps` instead of `dt`, and `qpe_energy` renames `n_steps` to `n_trotter_steps`. All three drop `run_simulation` / `write_gates`; use `qpe_gate_list` instead.
+- **Breaking:** `set_search_window` returns `(E_max, evolution_time, global_phase)`: `E_const` is dropped and `E_max` is in physical energy units, including `hamiltonian.e_const`.
 - **Breaking:** `robust_phase_estimation(hamiltonian, psi0, n_repetitions, n_trotter_steps, n_shots, *, t0=1.0, trotter_order=1, cutoff=1e-10, max_bond=None, rng=None, verbosity=0)`: `epsilon` replaced by `n_repetitions`, `sign_E0` removed, `n_steps` renamed, `trotter_order` default 2 → 1. The estimated phase is `E0 * t0`, and the returned list has length `n_repetitions`. Each phase now comes from a single ancilla-free overlap simulation instead of two Hadamard tests, which is more accurate at a given `max_bond`. `verbosity=1` prints the raw and refined phases; per-iteration progress moved to `verbosity=2`.
 - **Breaking:** `rpe_get_hadamard_output` renamed `estimate_overlap_phase(psi0, unitary, n_shots, *, cutoff=1e-10, max_bond=None, rng=None)`; it takes a prebuilt unitary instead of a Hamiltonian and evolution time.
 - **Breaking:** `rpe_distance` renamed `angular_distance`, now vectorized.
