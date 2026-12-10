@@ -1,4 +1,7 @@
-![qpe-toolbox logo](https://github.com/Quobly/qpe-toolbox/raw/main/docs/source/_static/qpe-toolbox_logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Quobly/qpe-toolbox/raw/main/docs/source/_static/qpe-toolbox_logo_dark.svg">
+  <img alt="qpe-toolbox logo" src="https://github.com/Quobly/qpe-toolbox/raw/main/docs/source/_static/qpe-toolbox_logo.svg" width="360">
+</picture>
 
 <!-- intro-start -->
 [![Doc](https://img.shields.io/badge/Doc-dev-green.svg)](https://qpe-toolbox.quobly.io)
