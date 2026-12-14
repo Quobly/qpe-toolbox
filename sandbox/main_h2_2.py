@@ -173,7 +173,7 @@ def main():
     psi_0 = prepare_initial_state(psi_gs, psi_es, n_qubits, noise)
     print("Overlap <GS|psi_0> =", (psi_gs.H & psi_0).contract())
 
-    rpe_config = RPEConfig(n_repetitions=4, n_shots=0, verbosity=1)
+    rpe_config = RPEConfig(n_repetitions=4, n_shots=0, max_bond=128, cutoff=1e-8, verbosity=1)
     theta_rpe = run_rmpe_lcu(lcu, rpe_config, psi_0, k_state=k_state)
 
 if __name__ == "__main__":

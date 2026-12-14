@@ -6,7 +6,7 @@ class QPEConfig:
     nbit_qpe: int
     n_shots: int = 0
     max_bond: int = 0
-    cutoff: float = 1e-10
+    cutoff: float = 1e-8
     verbosity: int = 1
 
 
@@ -15,7 +15,7 @@ class RPEConfig:
     n_repetitions: int
     n_shots: int
     max_bond: int = 0
-    cutoff: float = 1e-10
+    cutoff: float = 1e-8
     verbosity: int = 1
 
 

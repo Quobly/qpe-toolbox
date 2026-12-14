@@ -62,13 +62,13 @@ class LCU:
     Linear Combination of Unitaries (LCU) with lazy, cached operator construction.
     """
 
-    def __init__(self, terms, cutoff=1e-10, max_bond=0):
+    def __init__(self, terms, cutoff=1e-8, max_bond=0):
         self.data = LCUData(terms)
         self.cutoff = cutoff
         self.max_bond = max_bond
 
     @classmethod
-    def from_hamiltonian(cls, hamiltonian, cutoff=1e-10, max_bond=0):
+    def from_hamiltonian(cls, hamiltonian, cutoff=1e-8, max_bond=0):
         return cls(hamiltonian.terms, cutoff=cutoff, max_bond=max_bond)
 
     @property
