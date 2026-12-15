@@ -34,10 +34,10 @@ def su4swap_gate_param_gen(params):
     return autoray.do("transpose", qtn.circuit.su4_gate_param_gen(params), (1, 0, 2, 3))
 
 
-def register_su4swap_gate():
+def _register_su4swap_gate():
     """Register the ``SU4SWAP`` gate with quimb's gate registry, if not already present."""
     if "SU4SWAP" not in qtn.circuit.PARAM_GATES:
         qtn.circuit.register_param_gate("SU4SWAP", su4swap_gate_param_gen, 2)
 
 
-register_su4swap_gate()
+_register_su4swap_gate()
