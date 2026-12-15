@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Effort-based versioning](https://jacobtomlinson.dev/effver/).
 
-## [1.2.0] - 2026-12-14
+## [1.2.0] - 2026-12-15
 
 ### Added
 
