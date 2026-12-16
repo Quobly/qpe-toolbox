@@ -10,7 +10,7 @@
 [![PyPI](https://img.shields.io/pypi/v/qpe-toolbox?color=teal)](https://pypi.org/project/qpe-toolbox)
 [![conda-forge](https://img.shields.io/conda/vn/conda-forge/qpe-toolbox)](https://anaconda.org/conda-forge/qpe-toolbox)
 
-[`qpe-toolbox`](https://pypi.org/project/qpe-toolbox/) is an open-source
+[`qpe-toolbox`](https://pypi.org/project/qpe-toolbox) is an open-source
 Python package for compiling and simulating Quantum Phase Estimation (QPE)
 circuits, combining quantum chemistry with tensor-network methods.
 The code is hosted on [GitHub](https://github.com/Quobly/qpe-toolbox),
