@@ -43,7 +43,7 @@ def count_gates(circ):
     gates_count = {"SWAP": 0}
     if isinstance(circ, list):
         gates_list = circ
-    elif isinstance(circ, qtn.CircuitBase):
+    elif isinstance(circ, (qtn.Circuit, qtn.CircuitMPS)):
         gates_list = circ.gates
     else:
         raise TypeError("input must be Circuit or list")

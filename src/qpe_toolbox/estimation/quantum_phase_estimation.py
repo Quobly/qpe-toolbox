@@ -195,8 +195,8 @@ def qpe_sample(
     Raises
     ------
     TypeError
-        If ``rehearse`` is ``True`` and ``initial_circ`` is not a
-        :quimb-api:`Circuit`.
+        If ``rehearse`` is ``True`` and ``initial_circ`` is a
+        :quimb-api:`CircuitMPS`.
 
     Notes
     -----
@@ -215,7 +215,7 @@ def qpe_sample(
       returns the contraction rehearsal instead of the probabilities, and
       evaluation is completely lazy.
     """
-    if rehearse and not isinstance(initial_circ, qtn.Circuit):
+    if rehearse and isinstance(initial_circ, qtn.CircuitMPS):
         raise TypeError("rehearse=True requires initial_circ to be an exact Circuit")
 
     n_phase_bits = initial_circ.N - hamiltonian.n_qubits
