@@ -3,6 +3,7 @@ import json
 import os
 
 import numpy as np
+import pytest
 import quimb.tensor as qtn
 
 from qpe_toolbox import EXACT
@@ -107,3 +108,20 @@ def test_gate_list_matches_circuit():
     circuit_dict = serialize_from_quimb_Circuit(traces["circuit"])
     gates_dict = serialize_from_quimb_gates(circ.N, gates_list)
     assert circuit_dict == gates_dict
+
+
+def test_qpe_sample_rehearse():
+    n_phase_bits = 2
+    _, evolution_time, global_phase = qpe.set_search_window(
+        ham, E_target, size_interval
+    )
+
+    circ = qtn.Circuit(n_phase_bits + ham.n_qubits)
+    _, rehearsal = qpe.qpe_sample(
+        ham, circ, evolution_time, 1, global_phase, rehearse=True
+    )
+    assert "tree" in rehearsal
+
+    circ_mps = make_circMPS(n_phase_bits, psi0)
+    with pytest.raises(TypeError, match="exact Circuit"):
+        qpe.qpe_sample(ham, circ_mps, evolution_time, 1, global_phase, rehearse=True)
