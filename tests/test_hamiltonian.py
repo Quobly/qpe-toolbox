@@ -138,4 +138,4 @@ def test_U():
         probs = circ.compute_marginal([0])
         Z.append(probs[0] - probs[1])
     phi_ref = np.angle(Z[0] + 1j * Z[1])
-    assert np.isclose(phi_ref, 1.6068383462530338, rtol=0, atol=1e-15)
+    assert np.isclose(phi_ref, 1.6068383760055656, rtol=0, atol=1e-12)

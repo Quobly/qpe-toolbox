@@ -43,7 +43,7 @@ def svd_optimal_gate_update(tensor, left_inds):
     # no truncation: a rank-deficient environment (e.g. a gate acting on a product
     # state) must still yield a unitary, not a projector
     svd_factors = qtn.tensor_split(
-        T=tensor, left_inds=left_inds, method="svd", absorb=None, cutoff=0.0
+        tensor, left_inds=left_inds, method="svd", absorb=None, cutoff=0.0
     )
     objective = np.sum(svd_factors.tensors[1].data)
     new_isometry = (svd_factors.tensors[0].conj() & svd_factors.tensors[2].conj()) ^ ...

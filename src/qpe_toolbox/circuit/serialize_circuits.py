@@ -558,6 +558,15 @@ def dump_quimb_Circuit_to_qasm(circ, savefile_base, *, save_rounds=True):
         out.write("\n".join(qasm_lines))
 
 
+def _uppercase_gate_label(word_match):
+    """Uppercase a matched word if it is a ``quimb`` gate, else keep it as is."""
+    word = word_match[0]
+    label = word.upper()
+    if label in qtn.circuit.ALL_GATES:
+        return label
+    return word
+
+
 def load_qasm_to_quimb_Circuit(
     filename,
     *,
@@ -604,7 +613,6 @@ def load_qasm_to_quimb_Circuit(
 
     Notes
     -----
-    - The QASM file is parsed using ``parse_openqasm2_file``.
     - When ``with_rounds=False``, circuit round information is ignored
       and gates are loaded in sequential order.
     - When ``with_rounds=True``, a sidecar file
@@ -614,7 +622,11 @@ def load_qasm_to_quimb_Circuit(
       compatible with quimb.
     """
     # Load the gates
-    parsed_qasm = qtn.circuit.parse_openqasm2_file(filename + ".qasm")
+    with open(filename + ".qasm") as f:
+        qasm = f.read()
+    # quimb only recognizes some gates, e.g. RZZ, by their uppercase label
+    qasm = re.sub(r"^\w+", _uppercase_gate_label, qasm, flags=re.MULTILINE)
+    parsed_qasm = qtn.circuit.parse_openqasm2_str(qasm)
     gates = parsed_qasm["gates"]
 
     # Find the size of the circuit

@@ -45,7 +45,7 @@ dependencies = [
   "numpy>=2.0.0",
   "openfermion>=1.0.0",
   "pyscf>=2.0.0",
-  "quimb>=1.11.2",
+  "quimb>=1.12.0",
   "scipy>=1.16.3,!=1.17.0",
   "qiskit>=2.3.0",
   "qiskit-aer>=0.17.2",
@@ -54,6 +54,7 @@ dependencies = [
   "matplotlib>=3.10.8",
   "networkx>=3.6.1",  # called by quimb drawing
   "cmaes>=0.12.0",  # cotengra backend
+  "tqdm>=4.67.3",
 ]
 
 [project.optional-dependencies]
@@ -65,7 +66,7 @@ recommended = [
 
   [project.urls]
   Documentation = "https://qpe-toolbox.quobly.io"
-  Homepage   = "https://github.com/Quobly/qpe-toolbox"
+  Homepage   = "https://pypi.org/project/qpe-toolbox"
   Repository = "https://github.com/Quobly/qpe-toolbox"
 
 [dependency-groups]
@@ -86,7 +87,6 @@ examples = [
   "qiskit-quimb>=0.0.9",
   {include-group = "jupytext"},
   "qpe-toolbox[recommended]",
-  "tqdm>=4.67.3",
 ]
 lint = ["pre-commit>=4.3.0", "ruff>=0.14.10"]
 test = ["pytest>=9.0.0", "pytest-cov>=7.0.0", "pytest-xdist>=3.8"]

@@ -33,6 +33,7 @@ import json
 import time
 
 import numpy as np
+import quimb.tensor as qtn
 
 from qpe_toolbox import EXACT
 from qpe_toolbox.circuit import count_gates
@@ -175,7 +176,8 @@ def qpe_sample(
     rehearse : bool, default ``False``
         If ``True``, the final ``compute_marginal`` is not run: it returns the
         contraction rehearsal (tensor network, path, and cost estimates)
-        instead of the phase probabilities.
+        instead of the phase probabilities. Requires ``initial_circ`` to be a
+        :quimb-api:`Circuit`, not a :quimb-api:`CircuitMPS`.
     optimize : str, default ``"auto-hq"``
         Optimization strategy for tensor network marginal computation.
     verbosity : int, default ``0``
@@ -189,6 +191,12 @@ def qpe_sample(
     probs : array or dict
         Probability tensor of the phase qubits, or the contraction rehearsal
         when ``rehearse=True``.
+
+    Raises
+    ------
+    TypeError
+        If ``rehearse`` is ``True`` and ``initial_circ`` is a
+        :quimb-api:`CircuitMPS`.
 
     Notes
     -----
@@ -204,9 +212,12 @@ def qpe_sample(
       is simulated eagerly with SVD truncation. Either way the marginal over the
       phase register is returned, unless ``rehearse`` is ``True``.
     - With ``rehearse=True`` no contraction is performed: ``compute_marginal``
-      returns the contraction rehearsal instead of the probabilities. Combined
-      with a :quimb-api:`Circuit`, evaluation is then completely lazy.
+      returns the contraction rehearsal instead of the probabilities, and
+      evaluation is completely lazy.
     """
+    if rehearse and isinstance(initial_circ, qtn.CircuitMPS):
+        raise TypeError("rehearse=True requires initial_circ to be an exact Circuit")
+
     n_phase_bits = initial_circ.N - hamiltonian.n_qubits
     phase_reg = list(range(n_phase_bits))
     st = time.time()
@@ -229,7 +240,10 @@ def qpe_sample(
         print(
             f"Elapsed {traces['ctimes'][-1]:.2f}s, bond dim {traces['bond_dims'][-1]}"
         )
-    res = circ.compute_marginal(where=phase_reg, rehearse=rehearse, optimize=optimize)
+    if rehearse:
+        res = circ.compute_marginal(phase_reg, rehearse=True, optimize=optimize)
+    else:
+        res = circ.compute_marginal(phase_reg, optimize=optimize)
     traces["ctimes"].append(time.time() - st)
     if verbosity >= 1:
         print(f"Done. Total time {traces['ctimes'][-1]:.2f}s")
